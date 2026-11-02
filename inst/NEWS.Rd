@@ -5,7 +5,8 @@
 \section{Changes in version 0.2-0}{
   \itemize{
     \item Add support for variable fonts via \code{"luahbtex"} engine.
-    Requires R version >= 4.6.0.  Only works with up-to-date LuaTeX.
+    Requires R version >= 4.6.0.  Only works with up-to-date LuaTeX
+    (e.g., 1.17.0).
   }
 }
 
