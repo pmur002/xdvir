@@ -36,9 +36,9 @@ export("readDVI",
 
        "TeXstatus",
 
-       "TeXengine", "registerEngine",
+       "TeXengine", "registerEngine", "commentString",
 
-       "ScriptTypeCJK", "ScriptTypeLatin", "SupportedScriptTypes",
+       "FontLibrary",
 
        "LaTeXpackage", "registerPackage",
        "fontspecPackage", "xcolorPackage", "previewPackage",
@@ -51,8 +51,6 @@ export("readDVI",
        "grid.dvi", "dviGrob",
 
        "grid.latex", "latexGrob",
-
-       "commentString", "FontLibrary",
 
        "grid.lualatex", "lualatexGrob",
        "grid.xelatex", "xelatexGrob",

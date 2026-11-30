@@ -14,7 +14,7 @@ Description: High-level functions to render 'LaTeX' fragments in plots,
              read 'DVI' files (to produce "DVI" objects), 
              and render "DVI" objects.
 SystemRequirements: freetype2
-Imports: grDevices, grid, hexView (>= 0.3-4), tinytex, rlang, systemfonts (>= 1.1.0)
+Imports: grDevices, grid, hexView (>= 0.3-4), tinytex, rlang, systemfonts (>= 1.1.0), Unicode
 Suggests: gridBezier, knitr, rmarkdown, lattice, gridGraphics, gggrid, ggplot2, cli
 VignetteBuilder: knitr
 URL: https://stattech.wordpress.fos.auckland.ac.nz/2025/03/06/2025-01-latex-typesetting-in-r/

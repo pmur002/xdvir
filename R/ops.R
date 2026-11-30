@@ -2,8 +2,8 @@
 ## Functions for sweeping through operations within DVI file
 
 op_ignore <- function(op, state) { }
-rotation_degrees <- -90
-rotation_radians <- rotation_degrees * (pi / 180)
+rotationDegrees <- -90
+rotationRadians <- rotationDegrees * (pi / 180)
 
 ## Glyph index from raw bytes
 glyphIndex <- function(raw, filename, fontLib) {
@@ -107,14 +107,16 @@ setChar <- function(raw, put=FALSE, state) {
         heightOrigY <- TeXglyphHeight(id, font$file, font$size, fontLib, state)
         height <- -heightOrigY[1]
         origY <- heightOrigY[2]
-        isLatin <- font$scriptType == ScriptTypeLatin
+        isLatin <- Unicode::u_char_property(
+                codepointToUchar(raw), "Block"
+            ) == "Basic Latin"
         moveBy <- ifelse(isLatin, width, height)
         x <- ifelse(isLatin, h, h - origX)
         xx <- hh
         y <- ifelse(isLatin, v, v + origY)
         yy <- vv
         glyph <- glyph(x, y, xx, yy, id, f, font$size, colour=colour[1],
-            rotation = ifelse(isLatin, rotation_radians, 0))
+            rotation = ifelse(isLatin, rotationRadians, 0))
         # Update bounding box based on the rotated positions.
         if (isLatin) {
             updateBBoxHoriz(x + bbox["bottom"], state)
@@ -458,15 +460,6 @@ op_font_def <- function(op, state) {
         fontname <- paste(blockValue(op$blocks$op.opparams.fontname.name),
                           collapse="")
         fontfile <- engine$fontFile(fontname)
-        if (!is.null(fontLib$resolveScriptType)) {
-            scriptType <- match.arg(
-                fontLib$resolveScriptType(fontname),
-                SupportedScriptTypes
-            )
-        } else {
-            # FontLib does not specify a function to determine the script type.
-            scriptType <- ScriptTypeLatin
-        }
         s <- blockValue(op$blocks$op.opparams.s)
         d <- blockValue(op$blocks$op.opparams.d)
         mag <- TeXget("mag", state)
@@ -476,7 +469,6 @@ op_font_def <- function(op, state) {
                                  variations=attr(fontfile, "variations"),
                                  ## For pixel adjustments
                                  fontSpace=s %/% 6,
-                                 scriptType=scriptType,
                                  op=op)
         TeXset("fonts", fonts, state)
     }

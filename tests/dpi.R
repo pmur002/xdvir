@@ -133,8 +133,7 @@ testIndex <- function(code, file) {
 testLib <- xdvir:::FontLibrary(glyphWidth=testWidth,
                                glyphHeight=NULL,
                                glyphBounds=testBounds,
-                               glyphIndex=testIndex,
-                               resolveScriptType=NULL)
+                               glyphIndex=testIndex)
 
 ## Generate dvitype model answer
 type <- function(dpi, rules=TRUE, ...) {

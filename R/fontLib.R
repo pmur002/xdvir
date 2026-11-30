@@ -1,8 +1,3 @@
-## Script types
-ScriptTypeCJK <- "CJK"
-ScriptTypeLatin <- "LATIN"
-SupportedScriptTypes <- c(ScriptTypeCJK, ScriptTypeLatin)
-
 ## Create a "font library", which is a list of functions for
 ## querying fonts and glyphs
 
@@ -10,13 +5,11 @@ FontLibrary <- function(glyphWidth,
                         glyphHeight,
                         glyphBounds,
                         ## Glyph integer index from UNICODE
-                        glyphIndex,
-                        resolveScriptType) {
+                        glyphIndex) {
     fontLib <- list(glyphWidth=glyphWidth,
                     glyphHeight=glyphHeight,
                     glyphBounds=glyphBounds,
-                    glyphIndex=glyphIndex,
-                    resolveScriptType=resolveScriptType)
+                    glyphIndex=glyphIndex)
     class(fontLib) <- "FontLibrary"
     fontLib
 }
@@ -113,5 +106,4 @@ nullGlyphIndex <- function(code, file) {
 nullFontLib <- FontLibrary(glyphWidth=nullGlyphWidth,
                            glyphHeight=NULL,
                            glyphBounds=nullGlyphBounds,
-                           glyphIndex=nullGlyphIndex,
-                           resolveScriptType=NULL)
+                           glyphIndex=nullGlyphIndex)

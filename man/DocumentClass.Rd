@@ -10,8 +10,10 @@
   class.
 }
 \arguments{
-  \item{className}{The name of the LaTeX document class as a character 
+  \item{class}{The name of the LaTeX document class as a character 
   vector.}
+  \item{x}{A document class as either a character vector or a 
+  \code{DocumentClass} object.}
   \item{options}{The document options to be supplied as a list of 
   character vectors.}
 }
@@ -30,10 +32,10 @@
   \code{\link{author}}.
 }
 \usage{
-  DocumentClass(className="standalone", options=NULL)
-  as.DocumentClass(className)  
+  DocumentClass(class="standalone", options=NULL)
+  as.DocumentClass(x)  
 }
 \examples{
-  DocumentClass(className="standalone", options=c("varwidth"))
-  as.DocumentClass(className="standalone")
+  DocumentClass(class="standalone", options=c("varwidth"))
+  as.DocumentClass("standalone")
 }

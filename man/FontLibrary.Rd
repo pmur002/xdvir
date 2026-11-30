@@ -18,9 +18,6 @@
         bottom, right and top bounds of the glyph's extent in that order.}
     \item{glyphIndex}{A function which accepts a character code and
         font name, and returns the glyph index as an integer.}
-    \item{resolveScriptType}{A function which accepts a font name and 
-        returns the script type. The returned script type must be
-        included in \code{\link{SupportedScriptTypes}}.}
 }
 \details{
     All the functions returning glyph metrics must also set the size of the EM
@@ -32,10 +29,6 @@
 FontLibrary(glyphWidth,
             glyphHeight,
             glyphBounds,
-            glyphIndex,
-            resolveScriptType)
-}
-\seealso{
-    \code{\link{SupportedScriptTypes}}
+            glyphIndex)
 }
 \value{A \code{FontLibrary} object.}
