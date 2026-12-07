@@ -57,3 +57,14 @@ delayTypeset <- function(width, gp) {
     nullGPar <- is.null(gp)
     relativeWidth || !nullGPar
 }
+
+# Converts a Unicode codepoint value, as seen in the DVI output
+# into a u_char, so its other Unicode properties can be determined.
+codepointToUchar <- function(raw) {
+    value <- if (length(raw) == 1) {
+        as.integer(raw)
+    } else {
+        sum(as.integer(raw) * c(256, 1))
+    }
+    Unicode::as.u_char(value)
+}

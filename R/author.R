@@ -116,7 +116,8 @@ preset <- function(family, face, size, lineheight, colour) {
 author <- function(tex,
                    width=NA,
                    engine=getOption("xdvir.engine"),
-                   packages=NULL) {
+                   packages=NULL,
+                   documentClass="standalone") {
     if (!is.character(tex))
         stop("'tex' should be a character value containing a LaTeX fragment")
     if (length(tex) < 1)
@@ -128,12 +129,17 @@ author <- function(tex,
         warning("Only using first width")
         width <- width[1]
     }
-    if (is.na(width)) {
-        varwidth <- "varwidth"
+    if (documentClass == "standalone") {
+        if (is.na(width)) {
+            varwidth <- "varwidth"
+        } else {
+            varwidth <- paste0("varwidth=",
+                            as.numeric(width),
+                            "in")
+        }
+        d <- DocumentClass(documentClass, varwidth)
     } else {
-        varwidth <- paste0("varwidth=",
-                           as.numeric(width),
-                           "in")
+        d <- as.DocumentClass(documentClass)
     }
     engine <- getEngine(engine)
     pkgs <- resolvePackages(packages)
@@ -144,7 +150,10 @@ author <- function(tex,
     }
     texDoc <- c(## Record engine used for authoring
                 comment(engine, pkgNames),
-                paste0("\\documentclass[", varwidth, "]{standalone}"),
+                paste0("\\documentclass[", 
+                    paste0(attr(d, "options"), collapse=","), 
+                    "]{", d, "}"
+                ),
                 engine$preamble,
                 packagePreamble(pkgs),
                 "\\begin{document}",
@@ -197,4 +206,23 @@ authorPackages.LaTeXdocument <- function(tex) {
 
 print.LaTeXdocument <- function(x, ...) {
     cat(as.character(x), sep="\n")
+}
+
+DocumentClass <- function(class="standalone", options=NULL) {
+    attr(class, "options") <- options
+    class(class) <- "DocumentClass"
+    class
+}
+
+as.DocumentClass <- function(x) {
+    if(is.na(x) || is.null(x)) {
+        stop(paste("Document class must be a DocumentClass object or a",
+            "character vector."))
+    }
+    if(inherits(x, "DocumentClass")) {
+        return(x)
+    }
+    if(inherits(x, "character")) {
+        return(DocumentClass(x))
+    }
 }

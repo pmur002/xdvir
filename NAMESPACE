@@ -36,17 +36,21 @@ export("readDVI",
 
        "TeXstatus",
 
-       "TeXengine",
-       
+       "TeXengine", "registerEngine", "commentString",
+
+       "FontLibrary",
+
        "LaTeXpackage", "registerPackage",
        "fontspecPackage", "xcolorPackage", "previewPackage",
        "tikzPackage", "tikzPicture",
 
        "author", "typeset", "render",
+
+       "DocumentClass", "as.DocumentClass",
        
        "grid.dvi", "dviGrob",
 
-       "grid.latex", "latexGrob", 
+       "grid.latex", "latexGrob",
 
        "grid.lualatex", "lualatexGrob",
        "grid.xelatex", "xelatexGrob",
