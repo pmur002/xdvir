@@ -4,8 +4,9 @@
 
 \section{Changes in version 0.3-0}{
   \itemize{
-    \item Add support for vertical typesetting. Additional compatibility for 
-        the \code{{upxdvir}} package.
+    \item Add support for vertical typesetting. Additional modifications
+    to allow extension by other packages, in particular 
+    the \code{{upxdvir}} package.
   }
 }
 

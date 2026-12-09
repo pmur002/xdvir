@@ -2,9 +2,11 @@ Package: xdvir
 Type: Package
 Title: Render 'LaTeX' in Plots
 Version: 0.3-0
-Authors@R: person("Paul", "Murrell", email = "paul@stat.auckland.ac.nz",
-                  comment = c(ORCID = "0000-0002-3224-8858"), 
-                  role = c("aut", "cre"))
+Authors@R: c(person("Paul", "Murrell", email = "paul@stat.auckland.ac.nz",
+                    comment = c(ORCID = "0000-0002-3224-8858"), 
+                    role = c("aut", "cre")),
+             person("Sujay", "Anjankar", email = "sujayanjankar@gmail.com",
+                    role = "aut"))
 Maintainer: Paul Murrell <paul@stat.auckland.ac.nz>
 Description: High-level functions to render 'LaTeX' fragments in plots, 
              including as labels and data symbols in 'ggplot2' plots, plus
